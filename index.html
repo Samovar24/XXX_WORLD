@@ -94,6 +94,20 @@
     .card-soft { transition: border-color .3s ease, transform .3s ease; }
     .card-soft:hover { border-color: rgba(251,191,36,0.28); transform: translateY(-2px); }
 
+    .slot-free {
+      border: 1px dashed rgba(251,191,36,0.35);
+      background: linear-gradient(180deg, rgba(251,191,36,0.06), rgba(251,191,36,0.01));
+      transition: border-color .3s ease, background .3s ease, transform .3s ease;
+    }
+    .slot-free:hover {
+      border-color: rgba(251,191,36,0.7);
+      background: linear-gradient(180deg, rgba(251,191,36,0.12), rgba(251,191,36,0.02));
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(.85);} }
+    .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
     @keyframes rise {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -256,41 +270,60 @@
       </div>
     </main>
 
-    <!-- ПАРТНЁРЫ -->
+    <!-- РАЗМЕЩЕНИЕ / СЛОТЫ -->
     <section class="relative border-t border-white/[0.06] py-16">
       <div class="max-w-4xl mx-auto px-5 sm:px-8">
-        <div class="text-center mb-10">
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Наши <span class="text-gradient">партнёры</span></h2>
-          <p class="text-neutral-500 text-[14px]">Проверенные проекты, которые мы рекомендуем.</p>
+
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Доска <span class="text-gradient">размещений</span></h2>
+            <p class="text-neutral-500 text-[14px]">Свободные слоты в сети. Платно, ВП или обмен.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span class="text-[12px] font-medium text-amber-400">2 из 2 доступно</span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          <a href="https://t.me/" target="_blank" rel="noopener" class="card-soft block p-6 rounded-2xl bg-gradient-to-b from-white/[0.045] to-white/[0.01] border border-white/[0.06]">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-500/20 flex items-center justify-center shrink-0 font-bold text-amber-400 text-lg">A</div>
-              <div class="flex-1 min-w-0">
-                <h3 class="text-[15px] font-semibold mb-1 truncate text-white">Название канала</h3>
-                <p class="text-neutral-400 text-[13px] truncate">Короткое описание</p>
-              </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- Слот 1 -->
+          <div class="slot-free rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-amber-400/70">Слот 01</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/25">Свободно</span>
             </div>
-          </a>
-          <a href="https://t.me/" target="_blank" rel="noopener" class="card-soft block p-6 rounded-2xl bg-gradient-to-b from-white/[0.045] to-white/[0.01] border border-white/[0.06]">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-rose-600/5 border border-pink-500/20 flex items-center justify-center shrink-0 font-bold text-pink-400 text-lg">B</div>
-              <div class="flex-1 min-w-0">
-                <h3 class="text-[15px] font-semibold mb-1 truncate text-white">Второй проект</h3>
-                <p class="text-neutral-400 text-[13px] truncate">Ещё одно описание</p>
-              </div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-500/20 flex items-center justify-center mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             </div>
-          </a>
+            <h3 class="text-[15px] font-semibold mb-2 tracking-tight text-white">Здесь могла бы быть ваша реклама</h3>
+            <p class="text-neutral-400 text-[13px] leading-relaxed mb-4">Премиальное место на доске. Подходит для канала с близкой тематикой.</p>
+            <p class="text-[11px] text-amber-400/70 font-medium tracking-wide uppercase">Платно · ВП · Обмен</p>
+          </div>
+
+          <!-- Слот 2 -->
+          <div class="slot-free rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-amber-400/70">Слот 02</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-500/25">Свободно</span>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-500/20 flex items-center justify-center mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            </div>
+            <h3 class="text-[15px] font-semibold mb-2 tracking-tight text-white">Здесь могла бы быть ваша реклама</h3>
+            <p class="text-neutral-400 text-[13px] leading-relaxed mb-4">Второй слот на доске. Хороший вариант для тематического проекта или молодого канала.</p>
+            <p class="text-[11px] text-amber-400/70 font-medium tracking-wide uppercase">Платно · ВП · Обмен</p>
+          </div>
+
         </div>
 
-        <div class="text-center">
+        <div class="text-center mt-8">
           <a href="partners.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium text-[14px] text-amber-400 border border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 hover:border-amber-500/50 transition-all">
-            Смотреть всех партнёров
+            Все условия размещения
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
         </div>
+
       </div>
     </section>
 
@@ -304,6 +337,8 @@
           <a href="partners.html" class="px-4 py-2 text-[13px] font-medium text-neutral-300 bg-white/[0.04] border border-white/10 rounded-full hover:text-amber-400 hover:border-amber-500/40 hover:bg-amber-500/10 transition-all duration-300">Партнёры</a>
           <a href="contacts.html" class="px-4 py-2 text-[13px] font-medium text-neutral-300 bg-white/[0.04] border border-white/10 rounded-full hover:text-amber-400 hover:border-amber-500/40 hover:bg-amber-500/10 transition-all duration-300">Контакты</a>
         </nav>
+
+        <a href="https://telegra.ph/PREDUPREZHDENIE-12-19-3" target="_blank" rel="noopener" class="text-[12px] text-neutral-500 hover:text-amber-400 transition-colors">🔞 Предупреждение 18+</a>
 
         <p class="text-xs text-neutral-600">
           © <span id="year"></span> XXX_WORLD · 18+
